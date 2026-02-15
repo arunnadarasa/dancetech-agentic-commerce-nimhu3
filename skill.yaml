@@ -1,0 +1,27 @@
+openclaw:
+  name: DanceMoveVerificationSkill
+  version: 0.1.0
+  description: Agentic commerce skill for dance move verification using USDC/x402
+  tools:
+    - type: http
+      name: verify_move
+      description: Verify a dance move (paid via x402)
+      config:
+        method: POST
+        path: /verify
+        headers:
+          Content-Type: application/json
+  systemPrompt: You are a commerce agent that sells dance verification services. Use USDC via x402 for payment. Always check for payment before verifying.
+  inputSchema:
+    type: object
+    properties:
+      style:
+        type: string
+      move_name:
+        type: string
+      video_url:
+        type: string
+        optional: true
+      claimed_creator:
+        type: string
+        optional: true
